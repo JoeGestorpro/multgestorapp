@@ -15,6 +15,17 @@
 
 Demais documentos existentes em `docs/` (eventos de domínio, arquitetura de eventos, governança MCP, core history, lições aprendidas, mapa de capacidades, relatórios de auditoria) pertencem à categoria temática correspondente acima — consulte o arquivo direto pelo nome se souber o que procura.
 
+## Estado do projeto (Knowledge OS)
+
+Documentos canônicos de estado, consolidados na KNOWLEDGE-001 (PR #74):
+
+| Documento | Conteúdo |
+|---|---|
+| [`.opencodex/PROJECT-SNAPSHOT.md`](../.opencodex/PROJECT-SNAPSHOT.md) | Snapshot de uma página — o primeiro doc que IA/humano lê ao entrar |
+| [`.opencodex/02-ESTADO-REAL-DO-PROJETO.md`](../.opencodex/02-ESTADO-REAL-DO-PROJETO.md) | Estado real detalhado e evidenciado (v23) |
+| [`.opencodex/projetos/multgestor/arquitetura-canonica/`](../.opencodex/projetos/multgestor/arquitetura-canonica/) | Arquitetura canônica do Core (11 docs) |
+| [`.opencodex/projetos/multgestor/status-atual.md`](../.opencodex/projetos/multgestor/status-atual.md) | Estado operacional detalhado da máquina |
+
 ## Autoridade
 
 - `docs/` descreve **implementação e operação** do produto.

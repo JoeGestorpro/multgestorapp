@@ -33,11 +33,13 @@ Este índice não duplica esses riscos para evitar desatualização.
 ```
 CURRENT-STATE.md
 ├── resumo operacional de entrada
-├── .opencodex/projetos/multgestor/status-atual.md   (estado operacional detalhado — EXISTE em main)
-└── .opencodex/00-HOME.md                            (entrada do Knowledge OS — EXISTE em main)
+├── .opencodex/PROJECT-SNAPSHOT.md                   (snapshot de uma página — prioridade)
+├── .opencodex/02-ESTADO-REAL-DO-PROJETO.md          (estado real detalhado e evidenciado)
+├── .opencodex/projetos/multgestor/status-atual.md   (estado operacional detalhado da máquina)
+└── .opencodex/00-HOME.md                            (entrada do Knowledge OS)
 ```
 
-> **Divergência registrada:** os documentos `PROJECT-SNAPSHOT.md` e `02-ESTADO-REAL-DO-PROJETO.md` (consolidação KNOWLEDGE-001) ainda não estão em `origin/main` (trabalho não commitado na branch de consolidação). Quando forem consolidados em `main`, passam a ter prioridade nesta hierarquia — **este arquivo deverá ser atualizado nesse momento.**
+> **KNOWLEDGE-001 — resolvido (2026-08-02).** Os documentos `PROJECT-SNAPSHOT.md` e `02-ESTADO-REAL-DO-PROJETO.md` foram consolidados em `main` via PR #74 (merge `f6056f2`) e passam a ter prioridade nesta hierarquia. A auditoria completa da consolidação: [`.opencodex/auditorias/multgestor/2026-07-23-knowledge-001-consolidacao.md`](.opencodex/auditorias/multgestor/2026-07-23-knowledge-001-consolidacao.md).
 
 ## Regra de divergência entre fontes
 
