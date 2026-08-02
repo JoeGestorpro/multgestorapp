@@ -1,6 +1,6 @@
 # Arquivamento — Política
 
-Documentos de `docs/` que não são mais ativos migram para `docs/archive/` seguindo esta política.
+Documentos que não são mais ativos migram para `docs/archive/` seguindo esta política. Inclui documentação de qualquer local do repo (ex.: `.opencodex/_inbox/`) — **somente documentação**, nunca código/scripts/ferramentas.
 
 ## Princípios
 
