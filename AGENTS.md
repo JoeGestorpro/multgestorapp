@@ -15,5 +15,61 @@ Sem responder as 4 e sem aplicar a proteção correspondente (ou justificar a is
 
 ## Governança
 
-- Autoridade vinculante: `.opencodex/brain/constitution.md` (§7) + `.opencodex/rules/`.
+- Autoridade vinculante (hierarquia, do maior para o menor poder de resolução de conflito):
+  1. **Código executável, migrations e configurações de CI/deploy**
+  2. **Constituição do Produto** → `.opencodex/projetos/multgestor/constituicao.md`
+  3. **Constituição do Knowledge OS** → `.opencodex/rules/constitution-knowledge-os.md`
+  4. **Regras operacionais** → `.opencodex/rules/`
+  5. **`AGENTS.md`** (este arquivo)
+  6. **`CURRENT-STATE.md`** (índice)
+  7. **`README.md`**
 - Sem push/merge/deploy/migration/cleanup sem autorização humana. Stage seletivo (sem `git add -A`). Ambiente **Windows + PowerShell**.
+
+## Ordem de leitura (obrigatória)
+
+Para qualquer agente de IA ou humano entrando no repositório:
+
+```
+README.md → AGENTS.md → CURRENT-STATE.md → status-atual.md → docs/README.md
+```
+
+- [`README.md`](README.md) — porta de entrada humana (o que é, como executar, onde está cada parte).
+- `AGENTS.md` (este arquivo) — regras fixas e esta ordem de leitura.
+- [`CURRENT-STATE.md`](CURRENT-STATE.md) — resumo operacional e índice de fontes.
+- [`.opencodex/projetos/multgestor/status-atual.md`](.opencodex/projetos/multgestor/status-atual.md) — estado operacional detalhado do Knowledge OS.
+- [`docs/README.md`](docs/README.md) — mapa da documentação pública.
+
+> **Nota:** quando `PROJECT-SNAPSHOT.md` e `02-ESTADO-REAL-DO-PROJETO.md` forem consolidados em `main` (consolidação KNOWLEDGE-001), passam a ser lidos após `CURRENT-STATE.md`, antes de `status-atual.md`.
+
+## Classificação das pastas
+
+| Categoria | Pastas |
+|---|---|
+| **Produto (runtime)** | `backend/`, `frontend/` |
+| **Ferramentas / automação** | `tools/`, `scripts/`, `ops/` |
+| **Knowledge OS (documentação operacional)** | `.opencodex/`, `.opencode/`, `.agent/`, `living-os/` |
+
+Pastas de Knowledge OS e ferramentas **não** fazem parte do runtime do produto — não tratá-las como código de produção.
+
+## Hierarquia documental
+
+```
+CURRENT-STATE.md
+├── resumo operacional de entrada
+├── .opencodex/projetos/multgestor/status-atual.md   (estado operacional detalhado)
+└── .opencodex/00-HOME.md                            (entrada do Knowledge OS)
+```
+
+**Regra de divergência:** se duas fontes discordarem, registrar a divergência explicitamente — nunca escolher silenciosamente. O critério de resolução é a hierarquia de autoridade da seção Governança.
+
+## Comandos seguros e restrições de movimentação/limpeza
+
+- **Nunca** usar `git clean`, `git reset --hard`, `git stash`, `git add -A`/`git add .`.
+- **Nunca** trocar de branch automaticamente ou sem autorização.
+- Stage **seletivo**, arquivo por arquivo.
+- **Nunca** mover, arquivar ou apagar arquivos existentes sem missão explícita para isso. Arquivamento segue a [política em `docs/archive/`](docs/archive/README.md) e nunca envolve código/scripts.
+- Ambiente: **Windows + PowerShell**.
+
+## Relação com CURRENT-STATE.md
+
+`CURRENT-STATE.md` é um **índice operacional**, não uma fonte de verdade concorrente. Ele aponta para as fontes canônicas; em conflito, prevalecem as fontes referenciadas na hierarquia da seção Governança.
