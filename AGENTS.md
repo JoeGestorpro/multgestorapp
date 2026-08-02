@@ -30,16 +30,16 @@ Sem responder as 4 e sem aplicar a proteção correspondente (ou justificar a is
 Para qualquer agente de IA ou humano entrando no repositório:
 
 ```
-README.md → AGENTS.md → CURRENT-STATE.md → status-atual.md → docs/README.md
+README.md → AGENTS.md → CURRENT-STATE.md → PROJECT-SNAPSHOT.md → 02-ESTADO-REAL-DO-PROJETO.md → status-atual.md → docs/README.md
 ```
 
 - [`README.md`](README.md) — porta de entrada humana (o que é, como executar, onde está cada parte).
 - `AGENTS.md` (este arquivo) — regras fixas e esta ordem de leitura.
 - [`CURRENT-STATE.md`](CURRENT-STATE.md) — resumo operacional e índice de fontes.
+- [`.opencodex/PROJECT-SNAPSHOT.md`](.opencodex/PROJECT-SNAPSHOT.md) — snapshot de uma página do estado real (consolidação KNOWLEDGE-001).
+- [`.opencodex/02-ESTADO-REAL-DO-PROJETO.md`](.opencodex/02-ESTADO-REAL-DO-PROJETO.md) — estado real detalhado e evidenciado (consolidação KNOWLEDGE-001).
 - [`.opencodex/projetos/multgestor/status-atual.md`](.opencodex/projetos/multgestor/status-atual.md) — estado operacional detalhado do Knowledge OS.
 - [`docs/README.md`](docs/README.md) — mapa da documentação pública.
-
-> **Nota:** quando `PROJECT-SNAPSHOT.md` e `02-ESTADO-REAL-DO-PROJETO.md` forem consolidados em `main` (consolidação KNOWLEDGE-001), passam a ser lidos após `CURRENT-STATE.md`, antes de `status-atual.md`.
 
 ## Classificação das pastas
 
@@ -56,6 +56,8 @@ Pastas de Knowledge OS e ferramentas **não** fazem parte do runtime do produto 
 ```
 CURRENT-STATE.md
 ├── resumo operacional de entrada
+├── .opencodex/PROJECT-SNAPSHOT.md                   (snapshot de uma página — prioridade)
+├── .opencodex/02-ESTADO-REAL-DO-PROJETO.md          (estado real detalhado e evidenciado)
 ├── .opencodex/projetos/multgestor/status-atual.md   (estado operacional detalhado)
 └── .opencodex/00-HOME.md                            (entrada do Knowledge OS)
 ```
