@@ -6,8 +6,12 @@ on:
       - main
     paths-ignore:
       - '.opencodex/**'
+      - '.opencode/**'
+      - 'docs/**'
       - 'CLAUDE.md'
       - 'AGENTS.md'
+      - 'README.md'
+      - 'CURRENT-STATE.md'
       - '.github/PULL_REQUEST_TEMPLATE.md'
 
 jobs:

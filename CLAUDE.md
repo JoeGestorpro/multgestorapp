@@ -1,6 +1,6 @@
 # CLAUDE.md — Instruções fixas para o Claude Code (MultGestor)
 
-> Carregado automaticamente em toda sessão. Regras vinculantes; em conflito, a autoridade é `.opencodex/brain/constitution.md`.
+> Carregado automaticamente em toda sessão. Regras vinculantes; em conflito, prevalece a hierarquia de autoridade abaixo. Regras gerais para agentes de IA: [`AGENTS.md`](AGENTS.md).
 
 ## 🛡️ Proteção de rotas e controle de abuso (OBRIGATÓRIO)
 
@@ -17,6 +17,13 @@ Ao **criar ou alterar qualquer rota/endpoint exposto**, antes de dar como pronto
 
 ## Governança (resumo)
 
-- Autoridade: `.opencodex/brain/constitution.md` (vinculante) + `.opencodex/rules/`.
+- Autoridade vinculante (hierarquia, do maior para o menor poder de resolução de conflito):
+  1. **Código executável, migrations e configurações de CI/deploy**
+  2. **Constituição do Produto** → `.opencodex/projetos/multgestor/constituicao.md`
+  3. **Constituição do Knowledge OS** → `.opencodex/rules/constitution-knowledge-os.md`
+  4. **Regras operacionais** → `.opencodex/rules/`
+  5. **`AGENTS.md`** (regras gerais para agentes de IA)
+  6. **`CURRENT-STATE.md`** (índice)
+  7. **`README.md`**
 - Sem push/merge/deploy/migration sem autorização humana explícita. Stage seletivo (sem `git add -A`). Nunca `git clean`/`git stash`/troca de branch automática.
 - Ambiente: **Windows + PowerShell**.
