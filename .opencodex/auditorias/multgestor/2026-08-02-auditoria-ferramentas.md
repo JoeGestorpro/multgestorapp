@@ -165,6 +165,7 @@ Escaneado `mcp_config.json`, `.env.example` e scripts: apenas placeholders. Nenh
    - Opção A: manter como documentação de referência do kit Antigravity (zero esforço).
    - Opção B: mover para repositório separado / wiki, liberando ~300 arquivos do repo principal.
    - **Não remover sem essa decisão** — não há substituto identificado (regra do PR 4).
+   - ✅ **Resolvido em 2026-08-03:** decisão tomada via **ADR-010** (`mapas/decisions/ADR-010-agent-externo.md`) — **Opção A, MANTER** como referência documental, nenhuma remoção. Ver [[../../projetos/multgestor/mapas/decisions/ADR-010-agent-externo]].
 4. **Limpar** o placeholder `YOUR_API_KEY` em `.agent/mcp_config.json` (trocar por instrução clara de setup) — pode ser feito em PR futuro, é docs/config.
 5. **Registrar** a correção de contagem (757 → 136) para não re-propagar erro em planos futuros.
 
