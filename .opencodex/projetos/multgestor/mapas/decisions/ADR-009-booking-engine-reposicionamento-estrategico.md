@@ -103,7 +103,7 @@ Esta correção deixa de se aplicar se, e somente se, o MultGestor decidir forma
 ### Bloqueia
 —
 ### Usa
-[[../matriz-consolidacao-core]] `DOMAIN-002`, `NICHEKIT-001`
+[[../../matriz-consolidacao-core]] `DOMAIN-002`, `NICHEKIT-001`
 ### É usado por
 Orienta o replanejamento futuro de `DOMAIN-002B` e `NICHEKIT-001`
 
@@ -116,4 +116,4 @@ Orienta o replanejamento futuro de `DOMAIN-002B` e `NICHEKIT-001`
 ## Links
 - [[ADR-008-booking-engine-formalizacao]] — decisão operacional complementada por esta
 - [[ADR-007-booking-engine]] — decisão original
-- [[../matriz-consolidacao-core]] — `DOMAIN-002`, `NICHEKIT-001`
+- [[../../matriz-consolidacao-core]] — `DOMAIN-002`, `NICHEKIT-001`

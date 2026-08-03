@@ -80,7 +80,7 @@ Todos os PRs merged **docs-only** (nenhum código executável tocado), CI verde 
 
 ### 🟡 Dívidas registradas
 - Links quebrados **ADR-007 → ADR-008** (ADR-007 em main referencia ADR-008 que só existe no PR #68) — decisão #1 acima.
-- Duplicidade `licoes-aprendidas` (`docs/lessons-learned.md` vs `_inbox/revisar/licoes-aprendidas.md`) — decisão #5.
+- Duplicidade `licoes-aprendidas` (`docs/lessons-learned.md` vs `_inbox/revisar/licoes-aprendidas.md`) — decisão #5. ✅ Fechada na Fase 6 (2026-08-03): L-08..L-11 absorvidos no canônico (§ 7); versão arquivada mantida como registro histórico.
 - `_inbox/antigos/` referenciado em `01-MAPA-GERAL.md` e `02-COMO-USAR.md` como categoria navegacional — agora contém stubs (incluindo os 2 ex-vazios arquivados); os docs de navegação continuam válidos (stubs redirecionam), mas podem ser atualizados quando o `_inbox` for liquidado.
 
 ---
@@ -89,7 +89,7 @@ Todos os PRs merged **docs-only** (nenhum código executável tocado), CI verde 
 
 1. **Decidir #1/#2 (PRs #68/#69)** — fechar com justificativa documentada ou reabrir após tratar mojibake de `matriz-consolidacao-core.md`.
 2. **Executar KNOWLEDGE-002** (re-encoding UTF-8) — desbloqueia 4 docs canônicos legíveis e destrava o merge futuro do #68.
-3. **Decidir destino do `.agent/`** (#4) — ✅ resolvida em 2026-08-03 via ADR-010 (Opção A, manter). ✅ **`_inbox/revisar/` (#5) também resolvido em 2026-08-03** — 7 docs arquivados com substituto + stubs (padrão PR 4). Resta o fechamento da Fase 6 (absorver L-08..L-11 e a âncora `#L-09` na lições oficiais, tratar links ADR-008).
+3. **Decidir destino do `.agent/`** (#4) — ✅ resolvida em 2026-08-03 via ADR-010 (Opção A, manter). ✅ **`_inbox/revisar/` (#5) também resolvido em 2026-08-03** — 7 docs arquivados com substituto + stubs (padrão PR 4). ✅ **Fechamento da Fase 6 também concluído em 2026-08-03** — L-08..L-11 absorvidos em `docs/lessons-learned.md` (§ 7, com âncora `#L-09` apontando para o canônico via `[[lessons-learned#L-09]]`) e wikilinks ADR-008/009 corrigidos (padrão ADR-010).
 4. **Corrigir placeholder** `YOUR_API_KEY` no `.agent/mcp_config.json` — **ADIADO** (decisão #7): requer PR separado com autorização de deploy (`.agent/**` fora do `paths-ignore` do `deploy.yml`); não é secret real.
 5. **Reavaliar `tools/joefelipe-agent`** como candidato a repo separado quando atingir maturidade (hoje autocontido e não afeta o produto).
 6. Manter o gate de docs-only: qualquer PR que toque `.opencodex/**`/`docs/**` não dispara Deploy (validado 3x nesta missão).

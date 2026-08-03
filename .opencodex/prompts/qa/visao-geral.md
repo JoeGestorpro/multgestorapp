@@ -43,4 +43,4 @@ Contexto: [[product/prds/PRD-XXX]]
 
 - [[technical/ci-cd]] — CI/CD e testes
 - [[agents/qa]] — QA agent
-- [[licoes-aprendidas#L-09]] — Lição: mocks escondiam bug
+- [[lessons-learned#L-09]] — Lição: mocks escondiam bug
