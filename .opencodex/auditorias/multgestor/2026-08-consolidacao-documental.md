@@ -75,13 +75,13 @@ Todos os PRs merged **docs-only** (nenhum código executável tocado), CI verde 
 | 3 | **Prioridade da KNOWLEDGE-002** (re-encoding UTF-8 de 4 docs com mojibake: `matriz-consolidacao-core.md` (451), `FLUXOS.md` (20), `ATLAS.md` (13), `Diário do Projeto.md` (6)). Card `ready` no backlog desde 2026-07-23. | Legibilidade de 4 docs canônicos |
 | ~~4~~ | ~~**Destino do `.agent/` (303 arquivos)** — manter como referência do kit Antigravity (opção A) ou mover p/ repo separado (opção B). Auditoria PR 5 §6.~~ → **✅ RESOLVIDA em 2026-08-03 via ADR-010** (`mapas/decisions/ADR-010-agent-externo.md`) — **Opção A, MANTER** como referência documental, nenhuma remoção. | — |
 | ~~5~~ | ~~**Destino do `_inbox/revisar/` restante (7 docs)** — arquivar vs manter (classificação UNKNOWN).~~ → **✅ RESOLVIDA em 2026-08-03** — os 7 docs foram arquivados em `docs/archive/opencodex/_inbox/revisar/` com substituto + stub no caminho original + registro no `ARCHIVE-INDEX.md` (padrão PR 4). `_inbox/revisar/` liquidado (restam apenas stubs). | `_inbox/revisar/` residual |
-| 6 | **2 arquivos vazios** (`_inbox/antigos/duplicatas/roadmap-roadmap/ROADMAP-MESTRE-MULTGESTOR-2026.md`, `_inbox/antigos/triagem/joefelipe-personal-operating-agent.md`) — 0 bytes; apagar ou manter. | Limpeza de vazios |
-| 7 | **Placeholder `YOUR_API_KEY`** em `.agent/mcp_config.json` — trocar por instrução de setup (não é secret real). | Higiene de config |
+| ~~6~~ | ~~**2 arquivos vazios** (`_inbox/antigos/duplicatas/roadmap-roadmap/ROADMAP-MESTRE-MULTGESTOR-2026.md`, `_inbox/antigos/triagem/joefelipe-personal-operating-agent.md`) — 0 bytes; apagar ou manter.~~ → **✅ RESOLVIDA em 2026-08-03 (Fase 5)** — arquivados em `docs/archive/opencodex/_inbox/antigos/...` (vazios, 0 bytes; sem conteúdo a substituir) + stub no caminho original + registro no `ARCHIVE-INDEX.md` (padrão PR 4). Localização preservada. | Limpeza de vazios |
+| 7 | **Placeholder `YOUR_API_KEY`** em `.agent/mcp_config.json` — trocar por instrução de setup. ⚠️ **ADIADA (tratada documentalmente em 2026-08-03, Fase 5):** `.agent/**` **NÃO está** no `paths-ignore` do `deploy.yml` (só `.opencodex/**`, `CLAUDE.md`, `AGENTS.md`, PR template) → alterar o arquivo e mergear **dispararia o Deploy de produção**, violando o gate "sem deploy inesperado" da missão. Placeholder **não é secret real** (kit Antigravity, referência). Requer PR separado com autorização de deploy (ou adicionar `.agent/**` ao `paths-ignore` — mudança de workflow, fora do escopo documental). | Higiene de config |
 
 ### 🟡 Dívidas registradas
 - Links quebrados **ADR-007 → ADR-008** (ADR-007 em main referencia ADR-008 que só existe no PR #68) — decisão #1 acima.
 - Duplicidade `licoes-aprendidas` (`docs/lessons-learned.md` vs `_inbox/revisar/licoes-aprendidas.md`) — decisão #5.
-- `_inbox/antigos/` referenciado em `01-MAPA-GERAL.md` e `02-COMO-USAR.md` como categoria navegacional — agora contém stubs + 2 vazios; os docs de navegação continuam válidos (stubs redirecionam), mas podem ser atualizados quando o `_inbox` for liquidado.
+- `_inbox/antigos/` referenciado em `01-MAPA-GERAL.md` e `02-COMO-USAR.md` como categoria navegacional — agora contém stubs (incluindo os 2 ex-vazios arquivados); os docs de navegação continuam válidos (stubs redirecionam), mas podem ser atualizados quando o `_inbox` for liquidado.
 
 ---
 
@@ -90,7 +90,7 @@ Todos os PRs merged **docs-only** (nenhum código executável tocado), CI verde 
 1. **Decidir #1/#2 (PRs #68/#69)** — fechar com justificativa documentada ou reabrir após tratar mojibake de `matriz-consolidacao-core.md`.
 2. **Executar KNOWLEDGE-002** (re-encoding UTF-8) — desbloqueia 4 docs canônicos legíveis e destrava o merge futuro do #68.
 3. **Decidir destino do `.agent/`** (#4) — ✅ resolvida em 2026-08-03 via ADR-010 (Opção A, manter). ✅ **`_inbox/revisar/` (#5) também resolvido em 2026-08-03** — 7 docs arquivados com substituto + stubs (padrão PR 4). Resta o fechamento da Fase 6 (absorver L-08..L-11 e a âncora `#L-09` na lições oficiais, tratar links ADR-008).
-4. **Corrigir placeholder** `YOUR_API_KEY` no `.agent/mcp_config.json`.
+4. **Corrigir placeholder** `YOUR_API_KEY` no `.agent/mcp_config.json` — **ADIADO** (decisão #7): requer PR separado com autorização de deploy (`.agent/**` fora do `paths-ignore` do `deploy.yml`); não é secret real.
 5. **Reavaliar `tools/joefelipe-agent`** como candidato a repo separado quando atingir maturidade (hoje autocontido e não afeta o produto).
 6. Manter o gate de docs-only: qualquer PR que toque `.opencodex/**`/`docs/**` não dispara Deploy (validado 3x nesta missão).
 

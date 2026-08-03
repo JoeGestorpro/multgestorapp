@@ -250,6 +250,8 @@ regra: "Nenhum documento foi deletado ou movido. Apenas classificação + tratam
 
 **Recomendação:** candidatos a arquivar no PR 4 (sem conteúdo — não há o que preservar além da localização). Substituto: não aplicável (vazios).
 
+> ✅ **Resolvido em 2026-08-03 (Fase 5):** os 2 vazios foram **arquivados** em `docs/archive/opencodex/_inbox/antigos/duplicatas/roadmap-roadmap/` e `docs/archive/opencodex/_inbox/antigos/triagem/` (vazios, 0 bytes — sem conteúdo a substituir) + stub no caminho original + registro no [`ARCHIVE-INDEX.md`](../../../docs/archive/ARCHIVE-INDEX.md) (padrão PR 4). Localização preservada. Ver decisão #6 resolvida em [[2026-08-consolidacao-documental]].
+
 ### 5.4 🟠 `.opencodex/_inbox/antigos/*` (5) — OBSOLETOS com referência quebrada
 
 - `state-project-state.md` / `state-project-state-v2.md`: marcados `⛔ OBSOLETO desde 2026-06-07`, substituídos por `.opencodex/brain/project-state.md` — **que NÃO existe mais** (brain reorganizado na KNOWLEDGE-001). Substituto real hoje: `PROJECT-SNAPSHOT.md` + `02-ESTADO-REAL-DO-PROJETO.md`.
@@ -288,7 +290,7 @@ regra: "Nenhum documento foi deletado ou movido. Apenas classificação + tratam
 
 ## 6. Recomendações para o PR 4 (arquivamento)
 
-1. **Arquivar** `.opencodex/_inbox/antigos/` (5 com conteúdo + 2 vazios) com substitutos reais identificados:
+1. **Arquivar** `.opencodex/_inbox/antigos/` (5 com conteúdo + 2 vazios) com substitutos reais identificados — ✅ **concluído**: os 5 com conteúdo no PR 4 (2026-08-02); os **2 vazios** na Fase 5 (2026-08-03, sem substituto — sem conteúdo):
    - `state-project-state*.md` → substituto `PROJECT-SNAPSHOT.md`/`02-ESTADO-REAL-DO-PROJETO.md`
    - `brain-00-HOME.md`/`brain-README.md` → substituto `00-HOME.md`/`indice.md`
    - 2 vazios → sem substituto (vazios)

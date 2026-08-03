@@ -20,13 +20,12 @@
 | `.opencodex/_inbox/revisar/licoes-aprendidas.md` → `docs/archive/opencodex/_inbox/revisar/licoes-aprendidas.md` | SUPERSEDED | `docs/lessons-learned.md` | 2026-08-03 | Duplicidade de `docs/lessons-learned.md` (oficial); versão arquivada preserva L-08..L-11 + âncora `#L-09` (pendência Fase 6) |
 | `.opencodex/_inbox/revisar/modelo-licao.md` → `docs/archive/opencodex/_inbox/revisar/modelo-licao.md` | REFERENCE | sem substituto direto (template) | 2026-08-03 | Template de lição; sem substituto direto declarado — usar como modelo p/ `docs/lessons-learned.md` |
 | `.opencodex/_inbox/revisar/regras-cerebro-visao-geral.md` → `docs/archive/opencodex/_inbox/revisar/regras-cerebro-visao-geral.md` | SUPERSEDED | `.opencodex/rules/` + `templates/preflight-check` | 2026-08-03 | Índice de regras do brain; substituído pelas regras canônicas em `.opencodex/rules/` |
+| `.opencodex/_inbox/antigos/duplicatas/roadmap-roadmap/ROADMAP-MESTRE-MULTGESTOR-2026.md` → `docs/archive/opencodex/_inbox/antigos/duplicatas/roadmap-roadmap/ROADMAP-MESTRE-MULTGESTOR-2026.md` | SUPERSEDED | não aplicável (vazio — sem conteúdo; sem substituto declarado) | 2026-08-03 | Arquivo vazio (0 bytes); decisão #6 — arquivado preservando a localização; sem conteúdo a substituir |
+| `.opencodex/_inbox/antigos/triagem/joefelipe-personal-operating-agent.md` → `docs/archive/opencodex/_inbox/antigos/triagem/joefelipe-personal-operating-agent.md` | SUPERSEDED | não aplicável (vazio — sem conteúdo; sem substituto declarado) | 2026-08-03 | Arquivo vazio (0 bytes); decisão #6 — arquivado preservando a localização; sem conteúdo a substituir |
 
 ## Pendências (não arquivados — sem substituto ou decisão pendente)
 
-| Documento | Status | Substituto | Data | Motivo |
-|---|---|---|---|---|
-| `.opencodex/_inbox/antigos/duplicatas/roadmap-roadmap/ROADMAP-MESTRE-MULTGESTOR-2026.md` | (vazio, 0 bytes) | — | 2026-08-02 | Arquivo vazio; sem conteúdo/substituto — requer decisão humana (apagar ou manter) |
-| `.opencodex/_inbox/antigos/triagem/joefelipe-personal-operating-agent.md` | (vazio, 0 bytes) | — | 2026-08-02 | Arquivo vazio; sem conteúdo/substituto — requer decisão humana (apagar ou manter) |
+_Nenhuma pendência no momento (todas as decisões #6/#7 resolvidas em 2026-08-03; a #7 foi tratada documentalmente — ver decisões na auditoria de consolidação)._
 
 ## Instruções
 
