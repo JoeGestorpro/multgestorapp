@@ -272,6 +272,8 @@ regra: "Nenhum documento foi deletado ou movido. Apenas classificação + tratam
 
 **Recomendação:** decisão humana no PR 4: arquivar (com substituto) ou manter em `_inbox` para triagem. `constitution-knowledge-os.md` (stub) → arquivar com substituto `rules/constitution-knowledge-os`.
 
+> ✅ **Resolvido em 2026-08-03:** os 7 docs (README, audit-completo, L-11, indice-arquivo-agente, licoes-aprendidas, modelo-licao, regras-cerebro-visao-geral) foram **arquivados** em `docs/archive/opencodex/_inbox/revisar/` com substituto + stub no caminho original + registro no [`ARCHIVE-INDEX.md`](../../../docs/archive/ARCHIVE-INDEX.md) (padrão PR 4). `_inbox/revisar/` foi liquidado (restam apenas stubs). Ver decisão #5 resolvida em [[2026-08-consolidacao-documental]].
+
 ### 5.6 🟡 Duplicidade `licoes-aprendidas`
 
 - `docs/lessons-learned.md` (ACTIVE, OFICIAL VINCULANTE) **vs** `.opencodex/_inbox/revisar/licoes-aprendidas.md` (5 KB) — provável duplicata. Classificar e arquivar uma delas no PR 4.
@@ -304,7 +306,7 @@ regra: "Nenhum documento foi deletado ou movido. Apenas classificação + tratam
 | 1 | Fechar ou reabrir o PR #68 (ADR-008) — ver §4.1 | Links ADR-008 quebrados |
 | 2 | Fechar ou reabrir o PR #69 (CORE-BOOKING-001) — ver §4.2 | Merge futuro da Booking Capability |
 | 3 | Prioridade da KNOWLEDGE-002 (re-encoding mojibake) | Matriz + FLUXOS + ATLAS + Diário legíveis |
-| 4 | Destino do `_inbox/revisar/` (8 docs) — arquivar vs manter | PR 4 (parcial) |
+| ~~4~~ | ~~Destino do `_inbox/revisar/` (8 docs) — arquivar vs manter~~ → **✅ RESOLVIDA em 2026-08-03** — constitution arquivado no PR 4; os 7 restantes arquivados com substituto + stubs (§5.5). | — |
 
 ---
 
