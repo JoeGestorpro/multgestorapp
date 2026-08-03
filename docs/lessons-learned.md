@@ -667,6 +667,32 @@ Antes de qualquer feature nova.
 
 ---
 
+## 7. Lições de Incidentes e Processo (L-08..L-11)
+
+> Absorvidas na Fase 6 da consolidação documental (2026-08-03) de `licoes-aprendidas.md`, arquivado em `docs/archive/opencodex/_inbox/revisar/licoes-aprendidas.md` — que preservava estas lições sem substituto canônico. As lições **L-01..L-07** permanecem na versão arquivada (registro histórico integral, fora da pendência da Fase 6). As âncoras `#L-08`..`#L-11` resolvem para este documento.
+
+### L-08 — Dois formatos de evento (in-memory vs outbox)
+
+Consumer escrito para um formato quebra no outro (`event.event_name` vs `event.type`; `event.company_id` vs `context.companyId`). **Aprendizado:** acessar campos pelo formato correto; helper/factory central se variar.
+
+### L-09 — Mocks escondiam bug crítico do EventBus; o GATE-INTEG pegou (2026-06-07)
+
+`event-bus.js:31` usava `event_name` (variável solta) em vez de `event.event_name` → **ReferenceError em TODA chamada real de `eventBus.publish`** (7 call sites: appointment confirmed/canceled dual-emit, reminder job, whatsapp-webhook, integration-manager). Latente desde a criação do arquivo. **Por que invisível:** todos os unit tests **mockam o eventBus**; nenhum exercitava o `publish` real. O **1º teste de integração real** (outbox-durability, sob o GATE-INTEG do Brain V3) expôs o bug antes de chegar em `main`.
+**Aprendizados:**
+- Toda capability central precisa de **ao menos um teste sem mock** no caminho real (criado `event-bus.test.js`).
+- O **GATE-INTEG provou seu valor na 1ª execução** — segurou um bug crítico que teria ido para produção.
+- "Verde no unit" ≠ "funciona": mocks validam contrato do chamador, não a implementação real do dependido.
+
+### L-10 — Update só-notas gravava status='' (CHECK constraint) — 2026-06-07
+
+`AppointmentService.update` normalizava `status` para `''` quando ausente e **sempre** o passava ao `repo.update`, que incluía `status='' ` no SET → `chk_barber_appointments_status`. Atualizar só observações → 500. Pré-existente; exposto pelo teste de integração "notes-only". **Fix:** só incluir `status` no payload quando não-vazio. **Aprendizado:** normalização defensiva (`String(x||'')`) pode transformar "ausente" em "valor inválido" — distinguir *não-informado* de *vazio* antes de persistir. (Mesmo padrão do L-09: integração pegou o que o unit não via.)
+
+### L-11 — Knowledge OS 3.0: escopo cresceu além do planejado (2026-06-24)
+
+Missão `knowledge-os-v3` expandiu escopo em ~50% durante execução (Knowledge DNA, Health, Memory, Decision Graph, Ops Center, Executive Intelligence, Agent Matrix, Builder, Planner, Providers foram adicionados além do plano original). **Aprendizado:** escopo deve ser congelado após aprovação; adições vão para o backlog, não para a missão corrente. (Detalhe: [[docs/archive/opencodex/_inbox/revisar/L-11-knowledge-os-scope-creep]].)
+
+---
+
 ## Referências
 
 | Documento | Caminho |

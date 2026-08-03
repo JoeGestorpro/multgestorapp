@@ -13,7 +13,7 @@ ultima_revisao: 2026-07-20
 
 > **Status:** ✅ **APROVADA** — formaliza retroativamente uma decisão já tomada e já implementada.
 > **Supera:** [[ADR-007-booking-engine]] (proposta com 2 alternativas, aprovada como Opção A em 2026-07-20, implementada no mesmo dia via PR #67, commit `4af95aa`, produção saudável)
-> **Evidência completa:** [[../../../auditorias/multgestor/2026-07-20-domain-002-booking-engine]]
+> **Evidência completa:** [[../../../../auditorias/multgestor/2026-07-20-domain-002-booking-engine]]
 
 ## Por que este documento existe
 
@@ -97,7 +97,7 @@ Reabrir esta decisão se, e somente se:
 ### Bloqueia
 —
 ### Usa
-[[../matriz-consolidacao-core]] `DOMAIN-001`, `DOMAIN-002`, `NICHEKIT-001`, `NICHEKIT-002`
+[[../../matriz-consolidacao-core]] `DOMAIN-001`, `DOMAIN-002`, `NICHEKIT-001`, `NICHEKIT-002`
 ### É usado por
 `barber` (produção) · `clima` (scaffold, não afetado)
 
@@ -108,6 +108,6 @@ Reabrir esta decisão se, e somente se:
 3. `NICHEKIT-001` deve ser replanejado com a pressuposição corrigida (ver § Impacto acima) — missão separada.
 
 ## Links
-- [[../../../auditorias/multgestor/2026-07-20-domain-002-booking-engine]] — evidência completa, inventário e matriz de pontuação
+- [[../../../../auditorias/multgestor/2026-07-20-domain-002-booking-engine]] — evidência completa, inventário e matriz de pontuação
 - [[ADR-007-booking-engine]] — decisão original, superada por esta
-- [[../matriz-consolidacao-core]] — `DOMAIN-002`, `NICHEKIT-001`
+- [[../../matriz-consolidacao-core]] — `DOMAIN-002`, `NICHEKIT-001`
