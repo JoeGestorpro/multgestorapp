@@ -1,60 +1,60 @@
 # Atlas Engineering OS
 
-> VisÃ£o e filosofia do Sistema Operacional de Engenharia do MultGestor.
+> Visão e filosofia do Sistema Operacional de Engenharia do MultGestor.
 
-## O que Ã© o Atlas
+## O que é o Atlas
 
-O Atlas Ã© o mapa â€” nÃ£o o territÃ³rio. Ele nÃ£o contÃ©m o conhecimento em si, mas define como o conhecimento se organiza, se relaciona e evolui.
+O Atlas é o mapa — não o território. Ele não contém o conhecimento em si, mas define como o conhecimento se organiza, se relaciona e evolui.
 
-## A pirÃ¢mide
+## A pirâmide
 
 ```
                 ATLAS
-      (VisÃ£o e Filosofia)
-               â†“
+      (Visão e Filosofia)
+               ↓
          Knowledge OS
 (Base de Conhecimento Operacional)
-               â†“
+               ↓
        JoeFelipe Agent
-(InteligÃªncia Operacional)
-               â†“
+(Inteligência Operacional)
+               ↓
            OpenCodex
 (Estrutura do conhecimento)
-               â†“
-    CÃ³digo do MultGestor
+               ↓
+    Código do MultGestor
           (Produto)
 ```
 
-## Os trÃªs pilares
+## Os três pilares
 
 | Documento | Pergunta que responde | Papel |
 |---|---|---|
-| [[ATLAS.md]] | Por quÃª? | VisÃ£o e filosofia do sistema â€” **este arquivo** |
-| [[00-HOME]] | Por onde comeÃ§o? | Porta de entrada operacional para humanos e IAs |
-| [[rules/constitution-knowledge-os]] | Quais limites? | PrincÃ­pios e regras inviolÃ¡veis do projeto e do conhecimento |
+| [[ATLAS.md]] | Por quê? | Visão e filosofia do sistema — **este arquivo** |
+| [[00-HOME]] | Por onde começo? | Porta de entrada operacional para humanos e IAs |
+| [[rules/constitution-knowledge-os]] | Quais limites? | Princípios e regras invioláveis do projeto e do conhecimento |
 
 ## As 5 capacidades
 
-O OpenCodex nÃ£o Ã© uma Ã¡rvore de pastas â€” Ã© um conjunto de capacidades.
+O OpenCodex não é uma árvore de pastas — é um conjunto de capacidades.
 
 | Capacidade   | Pastas envolvidas                                     | O que faz                                                    |
 | ------------ | ----------------------------------------------------- | ------------------------------------------------------------ |
-| Conhecimento | [[brain/]], [[GLOSSARIO.md]]                          | Todo o conhecimento do sistema em 7 camadas + glossÃ¡rio      |
-| GovernanÃ§a   | [[rules/]], [[auditorias/]], [[CONVENCOES.md]]            | Regras, auditorias e convenÃ§Ãµes que mantÃªm o sistema Ã­ntegro |
-| ExecuÃ§Ã£o     | [[queue/]], [[prompts/]], [[templates/]], [[agents/]] | MissÃµes, comandos prontos, modelos e definiÃ§Ãµes de agentes   |
-| OperaÃ§Ã£o     | [[ops/]], [[automation/]]                             | OperaÃ§Ã£o, deploy, automaÃ§Ãµes e rotinas                       |
-| MemÃ³ria      | [[_inbox/antigos/]], [[handoff/]], [[state/]]                | HistÃ³rico congelado, passagem de contexto e estado legado    |
+| Conhecimento | [[brain/]], [[GLOSSARIO.md]]                          | Todo o conhecimento do sistema em 7 camadas + glossário      |
+| Governança   | [[rules/]], [[auditorias/]], [[CONVENCOES.md]]            | Regras, auditorias e convenções que mantêm o sistema íntegro |
+| Execução     | [[queue/]], [[prompts/]], [[templates/]], [[agents/]] | Missões, comandos prontos, modelos e definições de agentes   |
+| Operação     | [[ops/]], [[automation/]]                             | Operação, deploy, automações e rotinas                       |
+| Memória      | [[_inbox/antigos/]], [[handoff/]], [[state/]]                | Histórico congelado, passagem de contexto e estado legado    |
 
 ## As 6 fases do Projeto Atlas
 
 | Fase | Nome | Status |
 |---|---|---|
-| 0 | Descoberta â€” inventÃ¡rio completo | âœ… ConcluÃ­da |
-| 1 | NavegaÃ§Ã£o â€” 5 arquivos na raiz (HOME, MAPA, GLOSSÃRIO, FLUXOS, CONVENÃ‡Ã•ES) | âœ… ConcluÃ­da |
-| 2 | UX do Conhecimento â€” pensar em jornadas, nÃ£o em pastas | ðŸ“‹ Planejada |
-| 3 | IntegraÃ§Ã£o com IA â€” onboarding adaptativo por tipo de agente | ðŸ“‹ Planejada |
-| 4 | Auditoria ContÃ­nua â€” indicadores objetivos de saÃºde do conhecimento | ðŸ“‹ Planejada |
-| 5 | EvoluÃ§Ã£o â€” perguntas de governanÃ§a para novos conteÃºdos | ðŸ”„ ContÃ­nuo |
+| 0 | Descoberta — inventário completo | ✅ Concluída |
+| 1 | Navegação — 5 arquivos na raiz (HOME, MAPA, GLOSSÁRIO, FLUXOS, CONVENÇÕES) | ✅ Concluída |
+| 2 | UX do Conhecimento — pensar em jornadas, não em pastas | 🔄 Em andamento |
+| 3 | Integração com IA — onboarding adaptativo por tipo de agente | 📋 Planejada |
+| 4 | Auditoria Contínua — indicadores objetivos de saúde do conhecimento | 📋 Planejada |
+| 5 | Evolução — perguntas de governança para novos conteúdos | 🔄 Contínuo |
 
 ## A Fonte Oficial
 
@@ -70,8 +70,8 @@ A hierarquia de autoridade é:
 8. [[FLUXOS.md]] — navegação
 9. [[CONVENCOES.md]] — convenções
 
-Em caso de conflito entre documentos, a constituiÃ§Ã£o prevalece. Em caso de dÃºvida sobre onde colocar algo, o mapa de pastas responde.
+Em caso de conflito entre documentos, a constituição prevalece. Em caso de dúvida sobre onde colocar algo, o mapa de pastas responde.
 
 ---
 
-> "O Atlas nÃ£o Ã© o conhecimento. Ã‰ o mapa que permite chegar a qualquer conhecimento."
+> "O Atlas não é o conhecimento. É o mapa que permite chegar a qualquer conhecimento."

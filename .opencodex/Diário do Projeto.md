@@ -1,9 +1,9 @@
-﻿# DiÃ¡rio do Projeto
+﻿# Diário do Projeto
 
 > Responde: **"O que aconteceu?"**
-> Registro cronolÃ³gico de eventos reais â€” o que foi feito, quando, e por quem
-> (humano ou IA). NÃ£o Ã© o lugar para "por que decidimos" (isso sÃ£o as
-> [[decisoes/visao-geral|DecisÃµes]]) nem para "como funciona" (isso Ã© a
+> Registro cronológico de eventos reais — o que foi feito, quando, e por quem
+> (humano ou IA). Não é o lugar para "por que decidimos" (isso são as
+> [[decisoes/visao-geral|Decisões]]) nem para "como funciona" (isso é a
 > [[Base de Conhecimento]]).
 
 ## Template de entrada
@@ -17,9 +17,9 @@
 - Item 1
 - Item 2
 
-**DecisÃµes tomadas:** (link para `decisoes/` se virou ADR formal)
+**Decisões tomadas:** (link para `decisoes/` se virou ADR formal)
 
-**PendÃªncias para o prÃ³ximo dia:**
+**Pendências para o próximo dia:**
 - Item 1
 ```
 
@@ -27,22 +27,22 @@
 
 ## 2026-07-07
 
-**Resumo:** Fase 10/11 do JoeFelipe Agent implementadas e testadas; `.opencodex/brain/` reorganizado por projetos/Ã¡reas; camada de navegaÃ§Ã£o MOC e governanÃ§a documental estabelecidas.
+**Resumo:** Fase 10/11 do JoeFelipe Agent implementadas e testadas; `.opencodex/brain/` reorganizado por projetos/áreas; camada de navegação MOC e governança documental estabelecidas.
 
 **O que foi feito:**
 - Fase 10 (LLM Cost Safety): `BudgetProvider`, `RateLimitProvider`, `CircuitBreakerProvider` envelopando o `LlmEngine`; custo real parseado da API; evento `llm:cost` persistido; card "LLM Cost" no painel.
-- Fase 11-B.1 (E2E Foundation): endpoint `/api/llm/test` sem side effects; parser resiliente em `LLMPlanningStrategy`; suÃ­te `e2e.test.ts` com provider simulado.
-- ReorganizaÃ§Ã£o do `.opencodex/brain/` (monolÃ­tico) em `projetos/`, `areas/`, `auditorias/`, `decisoes/`, `prompts/`, `_inbox/` â€” 324 arquivos movidos via `git mv`, 127 wikilinks corrigidos.
-- Camada MOC: `00-HOME.md` reformulado, `BarberGestor - HOME.md`, `MultCriativos - HOME.md`, 6 Ã­ndices de Ã¡rea tÃ©cnica.
-- GovernanÃ§a documental: [[Governanca-Documental]] com 8 documentos canÃ´nicos, [[Base de Conhecimento]] consolidada, [[Segundo CÃ©rebro]] indexado, este diÃ¡rio criado.
+- Fase 11-B.1 (E2E Foundation): endpoint `/api/llm/test` sem side effects; parser resiliente em `LLMPlanningStrategy`; suíte `e2e.test.ts` com provider simulado.
+- Reorganização do `.opencodex/brain/` (monolítico) em `projetos/`, `areas/`, `auditorias/`, `decisoes/`, `prompts/`, `_inbox/` — 324 arquivos movidos via `git mv`, 127 wikilinks corrigidos.
+- Camada MOC: `00-HOME.md` reformulado, `BarberGestor - HOME.md`, `MultCriativos - HOME.md`, 6 índices de área técnica.
+- Governança documental: [[Governanca-Documental]] com 8 documentos canônicos, [[Base de Conhecimento]] consolidada, [[Segundo Cérebro]] indexado, este diário criado.
 
-**DecisÃµes tomadas:**
-- `knowledge-os.md` marcado como legado â€” conhecimento tÃ©cnico permanente migrado para [[Base de Conhecimento]].
-- Mapa de correspondÃªncia entre pergunta canÃ´nica e arquivo real documentado em [[Governanca-Documental]] (inclui a resoluÃ§Ã£o da ambiguidade "Ãndice Geral" vs "Mapa do Projeto").
+**Decisões tomadas:**
+- `knowledge-os.md` marcado como legado — conhecimento técnico permanente migrado para [[Base de Conhecimento]].
+- Mapa de correspondência entre pergunta canônica e arquivo real documentado em [[Governanca-Documental]] (inclui a resolução da ambiguidade "Índice Geral" vs "Mapa do Projeto").
 
-**PendÃªncias para o prÃ³ximo dia:**
-- Os 6 arquivos-raiz protegidos (`ATLAS.md`, `CONVENCOES.md`, `FLUXOS.md`, `GLOSSARIO.md`, `HOME.md`, `MAPA-DAS-PASTAS.md`) ainda referenciam o antigo `brain/` e tÃªm links quebrados â€” precisam de revisÃ£o manual humana (nÃ£o podem ser editados por missÃ£o automatizada, por regra).
-- `_inbox/revisar/` e `_inbox/antigos/` ainda tÃªm itens pendentes de classificaÃ§Ã£o final.
+**Pendências para o próximo dia:**
+- Os 6 arquivos-raiz protegidos (`ATLAS.md`, `CONVENCOES.md`, `FLUXOS.md`, `GLOSSARIO.md`, `HOME.md`, `MAPA-DAS-PASTAS.md`) ainda referenciam o antigo `brain/` e têm links quebrados — precisam de revisão manual humana (não podem ser editados por missão automatizada, por regra).
+- `_inbox/revisar/` e `_inbox/antigos/` ainda têm itens pendentes de classificação final.
 
 ---
 
