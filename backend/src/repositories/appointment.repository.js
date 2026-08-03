@@ -25,7 +25,8 @@ const SELECT_WITH_DETAILS = `
   barber_services.icon AS service_icon,
   barber_services.price AS service_price,
   COALESCE(users.name, barber_collaborators.nickname) AS collaborator_name,
-  barber_collaborators.avatar_url AS collaborator_avatar_url
+  barber_collaborators.avatar_url AS collaborator_avatar_url,
+  users.phone AS collaborator_phone
 `
 
 class AppointmentRepository extends BaseRepository {
