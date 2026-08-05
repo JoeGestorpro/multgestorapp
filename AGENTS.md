@@ -2,6 +2,14 @@
 
 > Para qualquer agente de IA que trabalhe neste repositório (Claude Code e outros). Regras vinculantes. Ver também `CLAUDE.md`.
 
+## 🔁 Fluxo de missão padrão (OBRIGATÓRIO)
+
+Toda missão segue **6 etapas**: **Preparar → Diagnosticar → Implementar → Validar → Registrar → Entregar**.
+
+- Fluxo completo e ciclo de vida: [`.opencodex/workflow.md`](.opencodex/workflow.md).
+- Regras permanentes (produção, `.env`, deploy, `--forceExit`, stage seletivo, etc.): [`.opencodex/rules/regras-permanentes.md`](.opencodex/rules/regras-permanentes.md) — **não repetir** em cada missão.
+- Toda missão usa o **template enxuto** [`chatJoe/missoes/modelo.md`](.opencodex/chatJoe/missoes/modelo.md) (seções `01-Objetivo … 06-Resultado`).
+
 ## 🛡️ Proteção de rotas e controle de abuso (OBRIGATÓRIO)
 
 Ao criar/alterar qualquer rota ou funcionalidade exposta, responder e tratar **antes** de dar como pronto:
