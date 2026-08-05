@@ -49,7 +49,11 @@ async function getPublicAvailableSlots(req, res) {
 }
 
 const createPublicBookingAppointment = asyncHandler(async (req, res) => {
-  const appointment = await clientBookingService.createPublicAppointment(req.params.slug, req.body);
+  const appointment = await clientBookingService.createPublicAppointment(
+    req.params.slug,
+    req.body,
+    req.idempotencyContext || null
+  );
 
   return success(res, appointment, { statusCode: 201, message: 'Agendamento criado com sucesso.' });
 }, 'Erro ao criar agendamento');

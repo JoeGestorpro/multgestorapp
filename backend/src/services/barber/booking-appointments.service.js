@@ -555,7 +555,7 @@ async function createClientAppointment(user, data) {
       user
     });
 
-    const result = await client.query(
+    const result = await runAppointmentInsertOrThrow(() => client.query(
       `INSERT INTO barber_appointments (
          company_id,
          customer_id,
@@ -584,7 +584,7 @@ async function createClientAppointment(user, data) {
         slot.endsAt.toISOString(),
         String(data.notes || '').trim() || null
       ]
-    );
+    ));
 
     await writeAuthAudit('client_appointment_created', {
       email: user.email,
@@ -605,7 +605,45 @@ async function createClientAppointment(user, data) {
   }
 }
 
-async function createPublicAppointment(companySlug, data = {}) {
+// Registra a chave de idempotência DENTRO da transação, antes do INSERT do
+// appointment. É o arbitrador transacional: dois requests concorrentes com a
+// MESMA (scope_key, idempotency_key) disputam o UNIQUE — o primeiro vence
+// (rowCount 1), o segundo não insere nada (rowCount 0). O vencedor segue com
+// a criação; o perdedor NÃO cria agendamento duplicado (o middleware devolve
+// 409 ou replay conforme o snapshot). Retorna `true` se esta request venceu a
+// corrida, `false` se outra request com a mesma chave já está em andamento.
+async function tryAcquireIdempotency(client, scopeKey, idempotencyKey, requestHash) {
+  const result = await client.query(
+    `INSERT INTO idempotency_keys (scope_key, idempotency_key, request_hash)
+     VALUES ($1, $2, $3)
+     ON CONFLICT (scope_key, idempotency_key) DO NOTHING`,
+    [scopeKey, idempotencyKey, requestHash]
+  );
+
+  return result.rowCount > 0;
+}
+
+// Traduz 23P01 (exclusion_violation da EXCLUDE constraint) para 409 de negócio.
+// A EXCLUDE é a última barreira — se ela disparar, dois creates sobrepostos do
+// mesmo profissional tentaram coexistir e NENHUM deve virar 500. O 409 é o
+// contrato idêntico ao do getConflicts (rejeição primária), então o cliente
+// recebe a MESMA mensagem independente de qual camada barrou.
+function translateExclusionViolation(error, client) {
+  if (error && error.code === '23P01') {
+    return createError('Ja existe um agendamento neste horario para o profissional selecionado', 409);
+  }
+  return error;
+}
+
+async function runAppointmentInsertOrThrow(insertFn) {
+  try {
+    return await insertFn();
+  } catch (error) {
+    throw translateExclusionViolation(error);
+  }
+}
+
+async function createPublicAppointment(companySlug, data = {}, idempotency = null) {
   const company = await getCompanyBySlug(companySlug);
 
   const customerName = String(data.customerName || data.customer_name || '').trim();
@@ -697,6 +735,22 @@ async function createPublicAppointment(companySlug, data = {}) {
       settings
     });
 
+    // Arbitrador transacional de idempotência: registra a chave ANTES do INSERT
+    // do agendamento. Se outra request com a mesma chave venceu a corrida, esta
+    // request não cria agendamento (o middleware devolve replay/409).
+    if (idempotency) {
+      const acquired = await tryAcquireIdempotency(
+        pool,
+        idempotency.scopeKey,
+        idempotency.key,
+        idempotency.requestHash
+      );
+
+      if (!acquired) {
+        throw createError('Esta solicitacao ja esta em andamento', 409);
+      }
+    }
+
     const insertColumns = [
       'company_id',
       'service_id',
@@ -746,14 +800,14 @@ async function createPublicAppointment(companySlug, data = {}) {
       })
       .join(', ');
 
-    const result = await pool.query(
+    const result = await runAppointmentInsertOrThrow(() => pool.query(
        `INSERT INTO barber_appointments (
          ${insertColumns.join(',\n         ')}
        )
        VALUES (${valuesSql})
        RETURNING id, company_id, service_id, collaborator_id, customer_name, customer_phone, customer_email, starts_at, ends_at, status, notes, source, created_at, updated_at`,
       insertValues
-    );
+    ));
 
     return result.rows[0];
   });

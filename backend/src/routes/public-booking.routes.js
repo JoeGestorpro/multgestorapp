@@ -3,6 +3,7 @@ const barberController = require('../controllers/barber');
 const clientBookingController = require('../controllers/client-booking.controller');
 const authController = require('../controllers/auth.controller');
 const createRateLimit = require('../middlewares/rate-limit.middleware');
+const createIdempotencyMiddleware = require('../middlewares/idempotency.middleware');
 const { PLAN_FEATURES, FEATURE_MIN_PLAN } = require('../utils/planFeatures');
 const { PLAN_DEFINITIONS } = require('../services/company-plan.service');
 
@@ -38,11 +39,20 @@ const publicReadRateLimit = createRateLimit({
   max: 60
 });
 
+// Idempotência HTTP na CRIACAO pública (Fase 3B.1 — Core/transporte).
+// Escopo por slug do tenant: mesma Idempotency-Key no mesmo link de booking
+// reusa a MESMA resposta (replay), nunca duplica agendamento. Chave com payload
+// divergente → 409. Aplicada APÓS os rate limits (abuso já barrado no IP/tenant).
+const publicBookingIdempotency = createIdempotencyMiddleware({
+  getScopeKey: (req) => String(req.params.slug || req.params.companySlug || '').trim().toLowerCase() || null
+});
+
 router.get('/booking/:slug', publicReadRateLimit, barberController.getPublicBooking);
 router.post(
   '/booking/:slug/appointments',
   publicBookingIpRateLimit,
   publicBookingTenantRateLimit,
+  publicBookingIdempotency,
   barberController.createPublicBookingAppointment
 );
 router.post('/booking/:companySlug/register', sensitivePublicRateLimit, clientBookingController.preRegister);
