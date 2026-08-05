@@ -15,6 +15,33 @@ function createError(message, statusCode) {
   return error;
 }
 
+// Chave de advisory lock por (company_id, collaborator_id).
+// Hash FNV-1a de 32 bits determinístico em Node → mesma chave para o MESMO par
+// (garante serialização), distinta entre pares. O pg_advisory_xact_lock em 32-bit
+// espera int4 (signed); o >>> 0 converte para uint32 e o driver aceita via $1::int4.
+function appointmentLockKey(companyId, collaboratorId) {
+  const source = `${String(companyId)}:${String(collaboratorId)}`;
+  let hash = 0x811c9dc5;
+
+  for (let index = 0; index < source.length; index += 1) {
+    hash ^= source.charCodeAt(index);
+    hash = Math.imul(hash, 0x01000193);
+  }
+
+  return hash >>> 0;
+}
+
+// Serializa a CRIACAO de agendamentos para o MESMO (company, collaborator).
+// Fecha o TOCTOU a nível de aplicação: dois creates concorrentes do mesmo
+// profissional disputam o MESMO advisory lock — o segundo espera até o primeiro
+// COMMIT/ROLLBACK e então revalida o conflito. Pares distintos (outros
+// colaboradores/empresas) nunca bloqueiam. Lock é transaction-scoped
+// (pg_advisory_xact_lock): liberado automaticamente no fim da transação.
+async function acquireAppointmentLock(client, companyId, collaboratorId) {
+  const key = appointmentLockKey(companyId, collaboratorId);
+  await client.query('SELECT pg_advisory_xact_lock($1::int4)', [key]);
+}
+
 function normalizeStartsAtInput(value) {
   const normalized = String(value || '').trim();
 
@@ -251,6 +278,13 @@ async function validateBookableSlot({ companyId, collaboratorId, serviceId, date
   if (startsAt < workingWindow.start || endsAt > workingWindow.end) {
     throw createError('O horario escolhido esta fora do horario de funcionamento', 400);
   }
+
+  // Advisory lock por (company, collaborator) ANTES da checagem de conflito:
+  // serializa creates concorrentes do mesmo profissional, fechando o TOCTOU
+  // (SELECT sem lock → INSERT sem constraint). Ambos os caminhos (público via
+  // pool→client da transação; cliente autenticado via client explícito) rodam
+  // a checagem + INSERT na MESMA sessão, então o lock cobre todo o create.
+  await acquireAppointmentLock(client, companyId, collaboratorId);
 
   const conflicts = await getConflicts(companyId, collaboratorId, startsAt, endsAt, client, appointmentIdToIgnore);
 
@@ -612,4 +646,12 @@ async function getSchedulingAvailability(companySlug, query = {}) {
   });
 }
 
-module.exports = { getPublicBookingInfo, getSchedulingAvailability, validateBookableSlot, getBookingSettings, getCompanyBySlug };
+module.exports = {
+  getPublicBookingInfo,
+  getSchedulingAvailability,
+  validateBookableSlot,
+  getBookingSettings,
+  getCompanyBySlug,
+  appointmentLockKey,
+  acquireAppointmentLock
+};
