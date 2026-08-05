@@ -17,8 +17,9 @@ function createError(message, statusCode) {
 
 // Chave de advisory lock por (company_id, collaborator_id).
 // Hash FNV-1a de 32 bits determinístico em Node → mesma chave para o MESMO par
-// (garante serialização), distinta entre pares. O pg_advisory_xact_lock em 32-bit
-// espera int4 (signed); o >>> 0 converte para uint32 e o driver aceita via $1::int4.
+// (garante serialização), distinta entre pares. O >>> 0 mantém o range uint32
+// completo (0..4294967295); o lock usa a forma bigint (pg_advisory_xact_lock
+// aceita int8), pois int4 signed rejeita valores acima de 2147483647 (22003).
 function appointmentLockKey(companyId, collaboratorId) {
   const source = `${String(companyId)}:${String(collaboratorId)}`;
   let hash = 0x811c9dc5;
@@ -37,9 +38,13 @@ function appointmentLockKey(companyId, collaboratorId) {
 // COMMIT/ROLLBACK e então revalida o conflito. Pares distintos (outros
 // colaboradores/empresas) nunca bloqueiam. Lock é transaction-scoped
 // (pg_advisory_xact_lock): liberado automaticamente no fim da transação.
-async function acquireAppointmentLock(client, companyId, collaboratorId) {
+async function acquireAppointmentLock(client = pool, companyId, collaboratorId) {
   const key = appointmentLockKey(companyId, collaboratorId);
-  await client.query('SELECT pg_advisory_xact_lock($1::int4)', [key]);
+  // bigint (não int4): o hash FNV-1a cobre TODO o range uint32 (até 4294967295),
+  // e int4 signed só aceita até 2147483647 — valores acima lançavam 22003 (500).
+  // pg_advisory_xact_lock(bigint) aceita o range completo, mantendo a serialização
+  // por (company, collaborator) com colisões apenas como serialização extra segura.
+  await client.query('SELECT pg_advisory_xact_lock($1::bigint)', [key]);
 }
 
 function normalizeStartsAtInput(value) {
