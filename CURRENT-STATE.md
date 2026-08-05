@@ -50,3 +50,9 @@ Se as fontes referenciadas acima discordarem entre si, a divergência deve ser *
 - [`README.md`](README.md) — porta de entrada humana
 - [`AGENTS.md`](AGENTS.md) — regras fixas para agentes de IA
 - [`docs/README.md`](docs/README.md) — mapa da documentação pública
+
+## Fluxo de missão (padrão)
+
+- [`.opencodex/workflow.md`](.opencodex/workflow.md) — ciclo de vida da missão + 6 etapas (Preparar → Diagnosticar → Implementar → Validar → Registrar → Entregar).
+- [`.opencodex/rules/regras-permanentes.md`](.opencodex/rules/regras-permanentes.md) — documento único de regras permanentes (produção, `.env`, deploy, testes, multi-tenant).
+- [`.opencodex/chatJoe/missoes/modelo.md`](.opencodex/chatJoe/missoes/modelo.md) — template único enxuto de missão (`01-Objetivo … 06-Resultado`).

@@ -2,6 +2,10 @@
 
 > Carregado automaticamente em toda sessão. Regras vinculantes; em conflito, prevalece a hierarquia de autoridade abaixo. Regras gerais para agentes de IA: [`AGENTS.md`](AGENTS.md).
 
+## 🔁 Fluxo de missão padrão (OBRIGATÓRIO)
+
+Toda missão segue 6 etapas: **Preparar → Diagnosticar → Implementar → Validar → Registrar → Entregar**. Fluxo e ciclo de vida: `.opencodex/workflow.md`. Regras permanentes (não tocar produção, não alterar `.env`, não deploy, não `--forceExit`, stage seletivo): `.opencodex/rules/regras-permanentes.md` — não repetir em cada missão. Toda missão usa o template enxuto `.opencodex/chatJoe/missoes/modelo.md`.
+
 ## 🛡️ Proteção de rotas e controle de abuso (OBRIGATÓRIO)
 
 Ao **criar ou alterar qualquer rota/endpoint exposto**, antes de dar como pronto você DEVE responder e tratar:
