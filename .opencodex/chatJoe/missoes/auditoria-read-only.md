@@ -1,5 +1,7 @@
 ﻿# Modelo de Missão — Auditoria READ_ONLY
 
+> Herda o modelo-base [`modelo.md`](modelo.md). Só as variações de escopo/checklist específicas abaixo.
+
 > Para missões que envolvem apenas verificar código sem modificar nada.
 > Risco típico: 1-5 (depende do que está sendo auditado).
 > Skills típicas: backend, segurança, banco-de-dados, rls-review, auth-review, billing

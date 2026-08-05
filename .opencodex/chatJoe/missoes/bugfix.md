@@ -1,5 +1,7 @@
 ﻿# Modelo de Missão — Bugfix
 
+> Herda o modelo-base [`modelo.md`](modelo.md). Só as variações de escopo/checklist específicas abaixo.
+
 > Para missões que corrigem um erro específico.
 > Risco típico: 2-4.
 > Skills típicas: backend, frontend, banco-de-dados, testes, segurança
