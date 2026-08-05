@@ -120,19 +120,22 @@ function createIdempotencyMiddleware({ getScopeKey, headerName = 'Idempotency-Ke
       //    um segue; o outro recebe 409. Aqui apenas garantimos que, se o handler
       //    NÃO registrar (ex.: falha antes), a chave fica órfã e será reaproveitável.
       const originalJson = res.json.bind(res);
+      const originalStatus = res.status.bind(res);
       let capturedCode = null;
       let capturedBody = null;
 
+      // Captura o BODY sempre que res.json é chamado — independente de o status
+      // já ter sido setado. Sem isto, res.status(201).json(body) (padrão de
+      // success()) setaria capturedCode via captureStatus e o captureJson
+      // ignoraria o body (capturedCode !== null) → snapshot com body vazio.
       res.json = function captureJson(body) {
-        if (capturedCode === null) {
-          capturedCode = res.statusCode || 200;
+        if (capturedBody === null) {
           capturedBody = body;
         }
         return originalJson(body);
       };
 
-      // Captura o statusCode final (res.json pode ser chamado após res.status).
-      const originalStatus = res.status.bind(res);
+      // Captura o statusCode final (res.status(code).json(...) e errorHandler).
       res.status = function captureStatus(code) {
         capturedCode = code;
         return originalStatus(code);
@@ -140,8 +143,9 @@ function createIdempotencyMiddleware({ getScopeKey, headerName = 'Idempotency-Ke
 
       res.once('finish', async () => {
         try {
-          if (capturedCode !== null) {
-            await storeIdempotencySnapshot(scopeKey, idempotencyKey, requestHash, capturedCode, capturedBody);
+          const finalCode = capturedCode ?? res.statusCode;
+          if (finalCode !== null && capturedBody !== null) {
+            await storeIdempotencySnapshot(scopeKey, idempotencyKey, requestHash, finalCode, capturedBody);
           }
           // Se nada foi capturado, a rota não respondeu com JSON — a chave fica
           // sem snapshot; um replay futuro cai em pass-through normal.
