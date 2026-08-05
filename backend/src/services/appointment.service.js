@@ -203,6 +203,14 @@ class AppointmentService {
       return appointment
     } catch (err) {
       await uow.rollback()
+      // 23P01 (exclusion_violation da EXCLUDE no-overlap) → 409 de negócio.
+      // O findConflicts continua sendo a rejeição primária (mensagem idêntica),
+      // mas em corrida a EXCLUDE é a barreira final — nunca deve virar 500.
+      if (err && err.code === '23P01') {
+        const conflictError = new Error('Horario ja ocupado para este profissional')
+        conflictError.statusCode = 409
+        throw conflictError
+      }
       throw err
     }
   }
