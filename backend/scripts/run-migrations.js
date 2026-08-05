@@ -85,6 +85,9 @@ const migrations = [
 
   // Fase 1 — IA Operacional: tabela ai_suggestions (previsão de demanda + churn)
   { version: '20260708_031', file: '20260708_031_ai_suggestions.sql' },
+
+  // Fase 3B.1 — Integridade do agendamento: EXCLUDE no-overlap + idempotency_keys
+  { version: '20260804_032', file: '20260804_032_appointment_no_overlap.sql' },
 ];
 
 // ─── Modo estrito (OPS-MIGRATIONS-03D GATE 4) ────────────────────────────────
