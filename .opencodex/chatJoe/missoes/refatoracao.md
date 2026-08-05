@@ -1,5 +1,7 @@
 ﻿# Modelo de Missão — Refatoração
 
+> Herda o modelo-base [`modelo.md`](modelo.md). Só as variações de escopo/checklist específicas abaixo.
+
 > Para missões que melhoram código existente sem mudar comportamento externo.
 > Risco típico: 2-4.
 > Skills típicas: backend, frontend, testes, code-review

@@ -1,5 +1,7 @@
 ﻿# Modelo de Missão — Implementação Controlada
 
+> Herda o modelo-base [`modelo.md`](modelo.md). Só as variações de escopo/checklist específicas abaixo.
+
 > Para missões que implementam uma funcionalidade com escopo fechado.
 > Risco típico: 2-5.
 > Skills típicas: backend, frontend, api-design, testes, segurança

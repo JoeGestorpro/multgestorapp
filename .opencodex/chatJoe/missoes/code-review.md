@@ -1,5 +1,7 @@
 ﻿# Modelo de Missão — Code Review
 
+> Herda o modelo-base [`modelo.md`](modelo.md). Só as variações de escopo/checklist específicas abaixo.
+
 > Para missões que revisam código de uma implementação.
 > Risco típico: 1-3.
 > Skills típicas: code-review, backend, frontend, seguranca, testes

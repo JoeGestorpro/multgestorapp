@@ -1,5 +1,7 @@
 ﻿# Modelo de Missão — PRD/MVP
 
+> Herda o modelo-base [`modelo.md`](modelo.md). Só as variações de escopo/checklist específicas abaixo.
+
 > Para missões que criam ou revisam um PRD ou definem MVP.
 > Risco típico: 1-2.
 > Skills típicas: produto, prd-mvp, roadmap, documentacao

@@ -1,5 +1,7 @@
 ﻿# Modelo de Missão — Roadmap
 
+> Herda o modelo-base [`modelo.md`](modelo.md). Só as variações de escopo/checklist específicas abaixo.
+
 > Para missões que definem ou atualizam o roadmap do projeto.
 > Risco típico: 1-2.
 > Skills típicas: roadmap, produto, documentacao
