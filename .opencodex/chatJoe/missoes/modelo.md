@@ -1,85 +1,52 @@
-﻿# Modelo de Missao — chatJoe
+# Modelo de Missão — fonte única
 
-> Objeto formal de missao. Toda missao segue este modelo.
-> Campos obrigatorios marcados com (*).
+> Toda missão do MultGestor usa este template. Agnóstico de ferramenta (Claude Code, ChatGPT, Gemini, Codex, Cursor, OpenCode).
+> Fluxo de execução: [`../../workflow.md`](../../workflow.md) · Regras permanentes: [`../../rules/regras-permanentes.md`](../../rules/regras-permanentes.md) — **não repetir aqui**.
 
 ---
 
-## Estrutura da missao
+# MISSAO-XXX — NOME-DA-MISSAO
 
-`
-ID:            [identificador unico, ex: MSS-001] (*)
-Projeto:       [nome do projeto] (*)
-Objetivo:      [frase clara do que sera feito] (*)
-Modo:          PLAN_ONLY | PLAN_ONLY + AUDIT
-Risco:         [1-5] (*)
-Status:        [ver lista abaixo] (*)
-Tipo:          [ver tipos no roteador.md] (*)
+## 01-Objetivo
 
-Skills:        [lista de skills] (*)
-Agentes:       [lista de agentes] (*)
-Justificativa: [por que cada skill/agente foi escolhido] (*)
+O que precisa ser concluído.
 
-Plano:         [passos detalhados]
-Prompt executor: [link ou referencia]
-Relatorio executor: [link ou referencia]
-Auditoria:     [link ou referencia]
-Compactacao:   [link ou referencia]
+## 02-Escopo
 
-Dependencias:  [missoes que precisam ser concluidas antes]
-Blocos:        [missoes que dependem desta]
+### Inclui
+- ...
 
-Timeline:
-  - yyyy-mm-dd: missao criada
-  - yyyy-mm-dd: risco calculado
-  - yyyy-mm-dd: skillgate aprovado
-  - yyyy-mm-dd: plano gerado
-  - yyyy-mm-dd: prompt executor gerado
-  - yyyy-mm-dd: executor concluiu
-  - yyyy-mm-dd: relatorio analisado
-  - yyyy-mm-dd: auditoria concluida
-  - yyyy-mm-dd: compactacao final
-`
+### Não inclui
+- ...
 
-## Status possiveis
+## 03-Estado
 
-| Status | Descricao |
-|---|---|
-| **rascunho** | Acabou de ser criada, sem classificacao |
-| **aguardando_risco** | Tipo definido, risco ainda nao calculado |
-| **aguardando_skillgate** | Risco calculado, aguardando confirmacao de skills/agentes |
-| **plano_gerado** | Plano aprovado, pronto para prompt |
-| **prompt_gerado** | Prompt executor criado, aguardando execucao |
-| **em_execucao** | Executor recebeu o prompt |
-| **relatorio_recebido** | Executor concluiu, relatorio disponivel |
-| **aguardando_auditoria** | Risco 4-5 exige auditoria |
-| **aprovado** | Missao concluida e aprovada |
-| **correcao_necessaria** | Auditoria ou revisao pediu ajustes |
-| **fechado** | Compactado e encerrado |
-| **cancelado** | Nao sera executada |
+- **Status:** PENDENTE | EM_EXECUCAO | AGUARDANDO_VALIDACAO | BLOQUEADA | CONCLUIDA
+- **Responsável:**
+- **Branch:**
+- **Data:**
 
-## Template de missao (para copiar)
+## 04-Checklist
 
-`
-## Missao: MSS-XXX
+> Reflete a **etapa atual** do fluxo (01-Preparar … 06-Entregar). Atualizar conforme avança.
 
-**Projeto:** 
-**Objetivo:** 
-**Modo:** PLAN_ONLY
-**Risco:** 
-**Status:** rascunho
-**Tipo:** 
+- [ ] 01-Preparar
+- [ ] 02-Diagnosticar
+- [ ] 03-Implementar
+- [ ] 04-Validar
+- [ ] 05-Registrar
+- [ ] 06-Entregar
 
-### Skills e Agentes
+## 05-Evidências
 
-**Skills:** 
-**Agentes:** 
-**Justificativa:** 
+- **Arquivos alterados:**
+- **Testes executados:**
+- **Commits:**
+- **Prints/logs:**
+- **Ambiente afetado:**
 
-### Plano
+## 06-Resultado
 
-1. 
-
-### Timeline
-
-- : missao criada
+- **O que foi concluído:**
+- **O que ficou pendente:**
+- **Próxima ação:**
