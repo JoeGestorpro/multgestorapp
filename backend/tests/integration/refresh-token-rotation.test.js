@@ -13,6 +13,7 @@
 
 const crypto = require('crypto');
 const jwt = require('jsonwebtoken');
+const { shutdownInfrastructure } = require('../helpers/infrastructure');
 
 process.env.JWT_SECRET = process.env.JWT_SECRET || 'ci-test-secret-not-for-production';
 
@@ -35,8 +36,8 @@ describeDb('Refresh token — sessão server-side (requires TEST_DATABASE_URL)',
 
   afterAll(async () => {
     await pool._originalQuery('DELETE FROM refresh_tokens WHERE subject_id = $1', [FAKE_USER_ID]);
-    await pool.end();
-    await pool.poolTenant.end();
+    // Fecha pool + poolTenant (e logger, G5). Idempotente.
+    await shutdownInfrastructure();
   });
 
   it('issueRefreshToken persiste sessão ativa e o JWT carrega o jti', async () => {

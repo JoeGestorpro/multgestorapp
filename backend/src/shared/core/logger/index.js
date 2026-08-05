@@ -4,11 +4,17 @@ const LOG_LEVEL = process.env.LOG_LEVEL || 'info'
 const IS_PRODUCTION = process.env.NODE_ENV === 'production'
 const SERVICE_NAME = process.env.SERVICE_NAME || 'multgestor-core'
 
+// Em testes, NÃO usa transport threaded (thread-stream / pino-pretty): o worker
+// mantém um handle aberto (WORKER, MESSAGEPORT) e o Jest reporta open handles.
+// jest.setup.js já força NODE_ENV=test + LOG_LEVEL=silent, então a escrita em
+// stdout sem transporte é aceitável e o processo sai limpo.
+const USE_THREADED_TRANSPORT = !IS_PRODUCTION && process.env.NODE_ENV !== 'test'
+
 const appLogger = pino({
   level: LOG_LEVEL,
-  transport: IS_PRODUCTION
-    ? undefined
-    : { target: 'pino-pretty', options: { colorize: true, translateTime: 'HH:MM:ss.l' } },
+  transport: USE_THREADED_TRANSPORT
+    ? { target: 'pino-pretty', options: { colorize: true, translateTime: 'HH:MM:ss.l' } }
+    : undefined,
   base: { service: SERVICE_NAME },
   redact: {
     paths: [

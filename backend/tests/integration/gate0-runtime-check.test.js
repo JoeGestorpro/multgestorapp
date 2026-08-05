@@ -1,5 +1,7 @@
 'use strict';
 
+const { shutdownInfrastructure } = require('../helpers/infrastructure');
+
 const hasAppRuntime = !!process.env.APP_RUNTIME_URL;
 const describeRt = hasAppRuntime ? describe : describe.skip;
 
@@ -36,6 +38,8 @@ describeRt('GATE 0 — app_runtime role validation', () => {
     } catch (_) {}
     await adminPool.end();
     await runtimePool.end();
+    // Fecha pools pool/poolTenant de src/config/database + logger (G5). Idempotente.
+    await shutdownInfrastructure();
   });
 
   it('01. app_runtime: current_user = app_runtime', async () => {

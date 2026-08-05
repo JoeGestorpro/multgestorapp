@@ -22,6 +22,7 @@
  */
 
 const database = require('../../src/config/database');
+const { shutdownInfrastructure } = require('../helpers/infrastructure');
 const { runWithTenantClient, tenantStore } = database;
 
 const DEBUG = process.env.DEBUG_RLS === 'true';
@@ -456,3 +457,9 @@ describeDb('Gate 0 — ALS Context Leak (banco real)', () => {
     expect(leaks).toHaveLength(0);
   }, 20000);
 });
+
+// Teardown no nível superior do arquivo: roda DEPOIS de todas as suites
+// (Suite 1 mock + Suite 2 banco real). Se fosse colocado dentro da Suite 1,
+// encerraria o pool cedo e a Suite 2 falharia com "Cannot use a pool after
+// calling end on the pool".
+afterAll(shutdownInfrastructure);

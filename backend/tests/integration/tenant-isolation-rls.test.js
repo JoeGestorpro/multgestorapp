@@ -2,6 +2,11 @@
 
 const { AsyncLocalStorage } = require('async_hooks');
 
+// Helpers Core (db-guard + teardown): a guarda garante default-deny (produção
+// sempre bloqueada); o teardown fecha os pools/Redis que vazavam handles (G5).
+const { assertAllowedDatabaseUrl, applyRuntimeRoleGrants } = require('../helpers/test-db');
+const { shutdownInfrastructure } = require('../helpers/infrastructure');
+
 describe('ALS tenant binding (unit)', () => {
   let pool, tenantStore, runWithTenantClient, _originalQuery;
 
@@ -212,9 +217,30 @@ describeDb('RLS isolation — integration (requires TEST_DATABASE_URL)', () => {
 
   beforeAll(async () => {
     const adminConnStr = process.env.ADMIN_DATABASE_URL || process.env.DATABASE_URL;
-    const runtimeConnStr = process.env.APP_RUNTIME_URL || process.env.TEST_DATABASE_URL;
+    const runtimeConnStr = process.env.APP_RUNTIME_URL;
+
+    // Gate RLS (causa-raiz G3): a conexão de runtime DEVE usar a role app_runtime
+    // (NOBYPASSRLS). Sem APP_RUNTIME_URL, o fallback caía na role admin/superuser
+    // (postgres), que ignora RLS e fazia a suíte "passar/falhar pelo motivo errado".
+    // Nada de fallback silencioso para TEST_DATABASE_URL aqui.
+    if (!runtimeConnStr) {
+      throw new Error(
+        'FATAL: APP_RUNTIME_URL não configurada. Testes de RLS exigem a role ' +
+        'app_runtime (NOBYPASSRLS). Configure APP_RUNTIME_URL apontando para o ' +
+        'banco de teste local (ex.: postgresql://app_runtime:...@localhost:5432/multgestor_test).'
+      );
+    }
+
+    // Guarda default-deny (db-guard): produção é sempre bloqueada, também aqui.
+    assertAllowedDatabaseUrl(runtimeConnStr);
+    assertAllowedDatabaseUrl(adminConnStr);
+
     adminPool = new Pool({ connectionString: adminConnStr, max: 3 });
     runtimePool = new Pool({ connectionString: runtimeConnStr, max: 3 });
+
+    // Espelha o passo do CI (ci.yml:97-103): grants da role app_runtime aplicados
+    // ANTES dos testes, via conexão ADMIN (superuser/postgres local). Idempotente.
+    await applyRuntimeRoleGrants(adminPool);
 
     companyAId = crypto.randomUUID();
     companyBId = crypto.randomUUID();
@@ -256,6 +282,8 @@ describeDb('RLS isolation — integration (requires TEST_DATABASE_URL)', () => {
     if (runtimePool) {
       await runtimePool.end();
     }
+    // Fecha pools pool/poolTenant de src/config/database + Redis (G5). Idempotente.
+    await shutdownInfrastructure();
   });
 
   it('tenant A não lê dados de tenant B com RLS ENABLEd', async () => {
@@ -296,7 +324,7 @@ describeDb('RLS isolation — integration (requires TEST_DATABASE_URL)', () => {
 
   it('sem GUC setado → query retorna 0 linhas (RLS bloqueia)', async () => {
     const { Pool } = require('pg');
-    const runtimeConnStr = process.env.APP_RUNTIME_URL || process.env.TEST_DATABASE_URL;
+    const runtimeConnStr = process.env.APP_RUNTIME_URL;
     const freshPool = new Pool({ connectionString: runtimeConnStr, max: 1 });
     const client = await freshPool.connect();
     try {
@@ -755,14 +783,9 @@ describeDb('RLS isolation — integration (requires TEST_DATABASE_URL)', () => {
   // ─── PR 3 — app_runtime role ─────────────────────────────────────────
 
   it('app_runtime — conexão via APP_RUNTIME_URL respeita RLS', async () => {
-    const appRuntimeUrl = process.env.APP_RUNTIME_URL;
-    if (!appRuntimeUrl) {
-      console.warn('[skip] APP_RUNTIME_URL não configurada');
-      return;
-    }
-
+    // APP_RUNTIME_URL é garantido pelo beforeAll (lança se ausente).
     const { Pool } = require('pg');
-    const rtPool = new Pool({ connectionString: appRuntimeUrl, max: 1 });
+    const rtPool = new Pool({ connectionString: process.env.APP_RUNTIME_URL, max: 1 });
     const client = await rtPool.connect();
     try {
       const { rows } = await client.query(
@@ -785,14 +808,9 @@ describeDb('RLS isolation — integration (requires TEST_DATABASE_URL)', () => {
   });
 
   it('app_runtime — sem current_company_id, RLS bloqueia tudo', async () => {
-    const appRuntimeUrl = process.env.APP_RUNTIME_URL;
-    if (!appRuntimeUrl) {
-      console.warn('[skip] APP_RUNTIME_URL não configurada');
-      return;
-    }
-
+    // APP_RUNTIME_URL é garantido pelo beforeAll (lança se ausente).
     const { Pool } = require('pg');
-    const rtPool = new Pool({ connectionString: appRuntimeUrl, max: 1 });
+    const rtPool = new Pool({ connectionString: process.env.APP_RUNTIME_URL, max: 1 });
     const client = await rtPool.connect();
     try {
       await client.query('BEGIN');

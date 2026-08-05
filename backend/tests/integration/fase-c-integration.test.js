@@ -4,6 +4,7 @@ const { Pool } = require('pg');
 // crypto.randomUUID nativo — evita dependência 'uuid' (não presente no package.json)
 const { randomUUID: uuidv4 } = require('crypto');
 const { createUnitOfWork } = require('../../src/shared');
+const { shutdownInfrastructure } = require('../helpers/infrastructure');
 
 const TEST_DB_URL = process.env.TEST_DATABASE_URL || process.env.DATABASE_URL || '';
 const isTestDbAvailable = TEST_DB_URL.includes('localhost') || TEST_DB_URL.includes('127.0.0.1');
@@ -40,6 +41,8 @@ describeIntegration('Fase C — Integration', () => {
 
   afterAll(async () => {
     await pool.end();
+    // Fecha pools pool/poolTenant de src/config/database + logger (G5). Idempotente.
+    await shutdownInfrastructure();
   });
 
   beforeEach(async () => {

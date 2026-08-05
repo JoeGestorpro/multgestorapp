@@ -22,6 +22,7 @@
  */
 
 const database = require('../../src/config/database');
+const { shutdownInfrastructure } = require('../helpers/infrastructure');
 const { runWithTenantClient, tenantStore } = database;
 
 const FAKE_COMPANY_ID = '00000000-0000-0000-0000-000000000001';
@@ -467,4 +468,6 @@ describeDb('Gate 0 — Pool Path Validation (requer banco de teste)', () => {
       // Sem APP_RUNTIME_URL: roleA === roleD (ambos usam DATABASE_URL) — OK, apenas documentado
     });
   });
+
+  afterAll(shutdownInfrastructure);
 });
