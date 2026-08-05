@@ -373,6 +373,26 @@ describe('AppointmentService — Unit Tests', () => {
       expect(mockUow.rollback).toHaveBeenCalled()
       expect(mockUow.commit).not.toHaveBeenCalled()
     })
+
+    it('traduz 23P01 (EXCLUDE no-overlap) para 409 de negócio, nunca 500', async () => {
+      mockUowRepo.findConflicts.mockResolvedValue([])
+      const exclusionError = new Error('conflicting key value violates exclusion constraint')
+      exclusionError.code = '23P01'
+      mockUowRepo.create.mockRejectedValue(exclusionError)
+
+      const conflictError = await service.create(COMPANY_ID, ADMIN_USER, {
+        service_id: 'svc-1',
+        collaborator_id: 'col-1',
+        customer_name: 'Test',
+        customer_phone: '11999999999',
+        starts_at: FUTURE_DATE,
+      }).catch((err) => err)
+
+      expect(conflictError.statusCode).toBe(409)
+      expect(conflictError.message).toBe('Horario ja ocupado para este profissional')
+      expect(mockUow.rollback).toHaveBeenCalled()
+      expect(mockUow.commit).not.toHaveBeenCalled()
+    })
   })
 
   describe('update', () => {
