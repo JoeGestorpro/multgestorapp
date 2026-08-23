@@ -30,7 +30,7 @@ function requireAuth(req, res, next) {
   }
 
   if (!process.env.JWT_SECRET) {
-    return reject(res, 500, 'JWT_SECRET nao configurado');
+    return reject(res, 500, 'Erro de configuracao do servidor');
   }
 
   const token = authHeader.split(' ')[1];

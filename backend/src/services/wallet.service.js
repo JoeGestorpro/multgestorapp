@@ -245,8 +245,8 @@ class WalletService {
     }
   }
 
-  async getDepositConfig(companyId) {
-    const result = await pool.query(
+  async getDepositConfig(companyId, client = pool) {
+    const result = await client.query(
       `SELECT * FROM deposit_configs WHERE company_id = $1`,
       [companyId]
     )

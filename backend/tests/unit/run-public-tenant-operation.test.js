@@ -46,15 +46,18 @@ describe('runPublicTenantOperation (unit, sem banco)', () => {
     expect(mockClient.release).toHaveBeenCalledTimes(1);
   });
 
-  it('propaga o client via ALS — pool.query ambiente usa o mesmo client dentro do fn', async () => {
-    let sawClientInAmbientQuery = null;
+  it('propaga o client via parâmetro — fn recebe client de poolTenant.connect()', async () => {
+    let receivedClient = null;
 
-    await database.runPublicTenantOperation('company-1', async () => {
-      await database.query('SELECT 1');
-      sawClientInAmbientQuery = mockClient.query.mock.calls.some((args) => args[0] === 'SELECT 1');
+    await database.runPublicTenantOperation('company-1', async (client) => {
+      receivedClient = client;
+      await client.query('SELECT 1');
     });
 
-    expect(sawClientInAmbientQuery).toBe(true);
+    // A função passa o client diretamente para fn; não usa ALS/runWithTenantClient
+    // (ver comentário em config/database.js:134 "NÃO usar runWithTenantClient aqui")
+    expect(receivedClient).toBe(mockClient);
+    expect(mockClient.query).toHaveBeenCalledWith('SELECT 1');
   });
 
   it('faz ROLLBACK e propaga o erro quando fn lança exceção', async () => {

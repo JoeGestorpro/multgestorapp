@@ -1,0 +1,29 @@
+# MultGestor — Banco de Teste Exclusivo (porta 5433)
+# Uso: docker-compose -f docker-compose.test.yml up -d
+#
+# Isolado do banco de desenvolvimento (porta 5432).
+# Não contém dados reais — apenas schema aplicado via migrations.
+
+version: '3.9'
+
+services:
+  postgres-test:
+    image: postgres:16-alpine
+    container_name: multgestor-db-test
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: multgestor_test
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_test_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d multgestor_test"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres_test_data:

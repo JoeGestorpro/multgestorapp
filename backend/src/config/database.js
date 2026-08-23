@@ -124,25 +124,33 @@ function runWithTenantClient(client, companyIdOrFn, maybeFn) {
 }
 
 // Capacidade de Core: abre uma conexão contextualizada por tenant (poolTenant,
-// RLS ativo) para fluxos que não passam por sessão autenticada nem por
-// requireCompany — ex.: booking público por slug. Qualquer nicho que precise
-// de operações públicas isoladas por empresa reutiliza esta função; nenhuma
-// regra de negócio de nicho deve ser adicionada aqui.
-async function runPublicTenantOperation(companyId, fn) {
-  const client = await poolTenant.connect();
-  try {
-    await client.query('BEGIN');
-    await withTenantContext(client, companyId, () => {});
-    const result = await runWithTenantClient(client, companyId, fn);
-    await client.query('COMMIT');
-    return result;
-  } catch (error) {
-    await client.query('ROLLBACK');
-    throw error;
-  } finally {
-    client.release();
+  // RLS ativo) para fluxos que não passam por sessão autenticada nem por
+  // requireCompany — ex.: booking público por slug. Qualquer nicho que precise
+  // de operações públicas isoladas por empresa reutiliza esta função; nenhuma
+  // regra de negócio de nicho deve ser adicionada aqui.
+  async function runPublicTenantOperation(companyId, fn) {
+    if (!companyId) {
+      throw new Error('companyId obrigatorio');
+    }
+    // Usa o poolTenant diretamente (app_runtime, NOBYPASSRLS).
+    // O GUC deve ser setado NESTA conexão, após BEGIN e antes de qualquer query.
+    // NÃO usar runWithTenantClient aqui — ele faria outro connect() e perderia o GUC.
+    const client = await poolTenant.connect();
+    try {
+      await client.query('BEGIN');
+      // CRÍTICO: setar GUC IMEDIATAMENTE após BEGIN, na MESMA conexão que será usada
+      await client.query('SELECT set_config($1, $2, true)', ['app.current_company_id', String(companyId)]);
+      // Executa a função passando o client diretamente (não via runWithTenantClient)
+      const result = await fn(client);
+      await client.query('COMMIT');
+      return result;
+    } catch (error) {
+      await client.query('ROLLBACK');
+      throw error;
+    } finally {
+      client.release();
+    }
   }
-}
 
 const _originalConnect = pool.connect.bind(pool);
 const BEGIN_RE = /^\s*(BEGIN|START\s+TRANSACTION)\b/i;

@@ -11,7 +11,7 @@ module.exports = {
     'tests/auth-flows.test.js',
     'tests/email-flows.test.js',
   ],
-  setupFiles: ['./tests/jest.setup.js'],
+  setupFiles: ['./tests/setup-env.js', './tests/jest.setup.js'],
   collectCoverageFrom: [
     'src/**/*.js',
     '!src/config/database.js',

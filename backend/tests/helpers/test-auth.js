@@ -7,13 +7,15 @@ const crypto = require('crypto')
 const TEST_JWT_SECRET = process.env.JWT_SECRET || 'test-secret-do-not-use-in-production-abc123'
 
 function generateToken(payload, options = {}) {
+  const role = payload.role || 'admin'
+  const authScope = payload.auth_scope || inferScope(role)
   return jwt.sign(
     {
       id: payload.id || crypto.randomUUID(),
       email: payload.email || 'test@example.com',
-      role: payload.role || 'admin',
+      role,
       company_id: payload.company_id || null,
-      auth_scope: payload.auth_scope || null,
+      auth_scope: authScope,
       can_launch_sales: payload.can_launch_sales ?? false,
       can_view_own_dashboard: payload.can_view_own_dashboard ?? true,
       can_view_own_reports: payload.can_view_own_reports ?? true,

@@ -666,15 +666,15 @@ async function createPublicAppointment(companySlug, data = {}, idempotency = nul
     throw createError('Servico e obrigatorio para concluir o agendamento', 400);
   }
 
-  return runPublicTenantOperation(company.id, async () => {
-    const settings = await getBookingSettings(company.id);
+  return runPublicTenantOperation(company.id, async (client) => {
+    const settings = await getBookingSettings(company.id, client);
 
     // Verificar configuração de depósito
     let depositRequired = false
     let depositAmount = 0
-    const depositConfig = await walletService.getDepositConfig(company.id)
+    const depositConfig = await walletService.getDepositConfig(company.id, client)
     if (depositConfig.deposit_enabled) {
-      const service = await ensureService(company.id, serviceId)
+      const service = await ensureService(company.id, serviceId, client)
       if (depositConfig.deposit_type === 'percentage') {
         depositAmount = Math.round((Number(service.price) * depositConfig.deposit_value / 100) * 100) / 100
       } else {
@@ -691,7 +691,7 @@ async function createPublicAppointment(companySlug, data = {}, idempotency = nul
       }
 
       // verificar se o topup_request foi completado
-      const topup = await pool.query(
+      const topup = await client.query(
         `SELECT id, status, amount FROM topup_requests
          WHERE id = $1 AND company_id = $2 AND status = 'completed'
          LIMIT 1`,
@@ -732,7 +732,8 @@ async function createPublicAppointment(companySlug, data = {}, idempotency = nul
       collaboratorId: resolvedCollaboratorId,
       serviceId,
       startsAt: startsAtInput,
-      settings
+      settings,
+      client
     });
 
     // Arbitrador transacional de idempotência: registra a chave ANTES do INSERT
@@ -740,7 +741,7 @@ async function createPublicAppointment(companySlug, data = {}, idempotency = nul
     // request não cria agendamento (o middleware devolve replay/409).
     if (idempotency) {
       const acquired = await tryAcquireIdempotency(
-        pool,
+        client,
         idempotency.scopeKey,
         idempotency.key,
         idempotency.requestHash
@@ -800,7 +801,7 @@ async function createPublicAppointment(companySlug, data = {}, idempotency = nul
       })
       .join(', ');
 
-    const result = await runAppointmentInsertOrThrow(() => pool.query(
+    const result = await runAppointmentInsertOrThrow(() => client.query(
        `INSERT INTO barber_appointments (
          ${insertColumns.join(',\n         ')}
        )

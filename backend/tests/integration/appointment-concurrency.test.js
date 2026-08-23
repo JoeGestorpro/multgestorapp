@@ -154,7 +154,7 @@ describeDb('Appointment — concorrência de criação (Fase 3B.1)', () => {
       name: 'Colaborador B Concorrencia',
       available_for_booking: true,
     }))
-    const startsAt = nextBusinessDateAtUtcHour(8, 14)
+    const startsAt = nextBusinessDateAtUtcHour(9, 14)
     const url = `/api/public/booking/${company.public_booking_slug}/appointments`
 
     const results = await Promise.all([
